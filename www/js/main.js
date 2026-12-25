@@ -53,8 +53,13 @@ var App = {
   },
   loggedIn: function (r) {
     S.token = r.token; LS.set('token', r.token);
-    DB = emptyDb(); DB.me = r.user;
-    return Sync.run().catch(function () {}).then(function () { Router.reset(); Router.go('home'); });
+    DB = emptyDb(); DB.me = r.user; LS.set('db', DB);
+    Router.reset(); $('#views').innerHTML = '';
+    Bumper.start(); document.body.classList.remove('auth');
+    return Sync.run().catch(function () {}).then(function () {
+      Router.go('home');
+      return Bumper.done().then(function () { toast('Selamat datang, ' + r.user.name, 'ok'); });
+    });
   },
   logoutLocal: function (expired) {
     S.token = null; LS.del('token'); LS.del('db'); DB = emptyDb();
@@ -93,9 +98,10 @@ var UiUpdate = {
 (function boot() {
   $('#btnBell').onclick = function () { Router.go('notif'); };
   $('#btnAvatar').onclick = function () { Router.go('account'); };
-  if (S.token && DB.me) { Router.render(); Sync.run().catch(function () {}); }
-  else if (S.token) Sync.run().then(function () { Router.render(); }).catch(function () { Router.render(); });
-  else Router.render();
+  // bumper tampil saat aplikasi dibuka, lalu hilang begitu tampilan siap
+  if (S.token && DB.me) { Router.render(); Bumper.done(); Sync.run().catch(function () {}); }
+  else if (S.token) Sync.run().then(function () { Router.render(); Bumper.done(); }).catch(function () { Router.render(); Bumper.done(); });
+  else { Router.render(); Bumper.done(); }
   setInterval(Sync.check, Math.max(20, Number(DB.cfg && DB.cfg.pollSeconds) || 60) * 1000);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') Sync.check(); });
   Bus.on('native', function (m) { if (m.event === 'resume' || m.event === 'push') Sync.run().catch(function () {}); if (m.event === 'uiUpdate') UiUpdate.offer(); });

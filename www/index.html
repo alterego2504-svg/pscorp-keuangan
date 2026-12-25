@@ -8,11 +8,45 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/icon-192.png">
   <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/caveat-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/fin.css">
   <script>try{if(localStorage.getItem('kf_theme')==='"dark"')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
+  <div id="bumper" aria-hidden="true"><div class="bx"><img class="lg" src="img/logo.png" alt=""><div class="tag"><span class="txt">#KolaborasiMajuBersama</span><svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="M6 16 C 70 8, 150 6, 230 9 S 360 13, 394 7"/><path class="s2" d="M120 22 C 190 16, 260 15, 330 18"/></svg></div></div></div>
+  <script>
+  /* Bumper: menyambung splash native → animasi tagline → tetap tampil sampai data siap (tanpa loading). */
+  (function () {
+    var B = document.getElementById('bumper'), MIN = 2500, t0 = 0, gone = null, wait = [];
+    function play() { B.classList.remove('play'); void B.offsetWidth; B.classList.add('play'); t0 = Date.now(); }
+    function kick() {
+      var f = document.fonts && document.fonts.load ? document.fonts.load('700 40px Caveat') : Promise.resolve();
+      Promise.race([f, new Promise(function (r) { setTimeout(r, 900); })]).then(function () { setTimeout(play, 250); });
+    }
+    window.Bumper = {
+      shown: function () { return !B.classList.contains('gone'); },
+      start: function () { B.classList.remove('out', 'gone'); gone = null; play(); },
+      done: function () {
+        if (!Bumper.shown()) return Promise.resolve();
+        if (gone) return gone;
+        gone = new Promise(function (res) {
+          var tick = function () {
+            if (!t0) return setTimeout(tick, 100);
+            setTimeout(function () {
+              B.classList.add('out');
+              setTimeout(function () { B.classList.add('gone'); res(); var w = wait; wait = []; w.forEach(function (f) { f(); }); }, 450);
+            }, Math.max(0, t0 + MIN - Date.now()));
+          };
+          tick();
+        });
+        return gone;
+      },
+      whenGone: function (fn) { if (!Bumper.shown()) fn(); else wait.push(fn); }
+    };
+    kick();
+  })();
+  </script>
   <div id="app">
     <header class="topbar" id="topbar" hidden>
       <a class="brand" href="#/" id="brand"><span class="logo"><img src="img/logo.png" alt="Keuangan PSCorp"></span></a>

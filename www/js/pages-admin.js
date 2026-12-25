@@ -4,12 +4,17 @@
 var PageLogin = {
   pub: true,
   render: function (v) {
-    v.innerHTML = '<div class="login-wrap"><form class="card login" id="lf"><div class="logo"><img src="img/logo.png" alt="PSCorp"></div>' +
-      '<h2 style="text-align:center;margin:0 0 4px">Keuangan PSCorp</h2><p class="muted" style="text-align:center;margin:0 0 18px">Pencatatan &amp; penagihan internal</p>' +
+    var tag = function (cls) { return '<div class="tag' + (cls ? ' ' + cls : '') + '"><span class="txt">#KolaborasiMajuBersama</span><svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="M6 16 C 70 8, 150 6, 230 9 S 360 13, 394 7"/><path class="s2" d="M120 22 C 190 16, 260 15, 330 18"/></svg></div>'; };
+    v.innerHTML = '<div class="lgp" id="lgp"><div class="hero"><div class="copy">' + tag('') + '<small>Keuangan PSCorp · Pencatatan &amp; penagihan internal</small></div>' +
+      '<div class="team"><img src="img/team-1.webp" alt=""><img src="img/team-2.webp" alt=""><img src="img/team-3.webp" alt=""></div></div>' +
+      '<div class="side"><form class="card login" id="lf"><div class="logo"><img src="img/logo.png" alt="PSCorp"></div>' +
+      '<div class="ctw">' + tag('ctag') + '</div>' +
       '<div class="fld"><label class="lbl">Username PSCorp</label><input name="u" autocomplete="username" autocapitalize="none" required></div>' +
       '<div class="fld"><label class="lbl">Password PSCorp</label><input name="p" type="password" autocomplete="current-password" required></div>' +
       '<button class="btn primary block" id="lb">Masuk</button>' +
-      '<p class="muted sm" style="text-align:center;margin:16px 0 0">Gunakan akun PSCorp Anda. Khusus Direktur, Admin keuangan, dan Superadmin. Ganti password dilakukan di aplikasi PSCorp.</p></form></div>';
+      '<p class="muted sm" style="text-align:center;margin:16px 0 0">Keuangan PSCorp · gunakan akun PSCorp Anda. Khusus Direktur, Admin keuangan, dan Superadmin. Ganti password dilakukan di aplikasi PSCorp.</p></form></div></div>';
+    var lg = $('#lgp', v);
+    Bumper.whenGone(function () { requestAnimationFrame(function () { lg.classList.add('on'); }); });
     $('#lf', v).onsubmit = function (e) {
       e.preventDefault(); var b = $('#lb', v); busy(b, true);
       API.call('auth.login', { username: e.target.u.value, password: e.target.p.value }).then(function (r) { return App.loggedIn(r); })
