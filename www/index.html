@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Keuangan PSCorp</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/fin.css">
+  <script>try{if(localStorage.getItem('kf_theme')==='"dark"')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar" hidden>
+      <a class="brand" href="#/" id="brand"><span class="logo"><img src="img/logo.png" alt="Keuangan PSCorp"></span></a>
+      <div class="hello"><small id="greet">Keuangan PSCorp</small><b id="uname">—</b></div>
+      <div class="hello role" id="urole"></div>
+      <div class="grow"></div>
+      <nav class="topnav" id="topnav"></nav>
+      <span class="sync" id="syncDot" title="Sinkron"></span>
+      <button class="ibtn" id="btnBell" title="Notifikasi" type="button"></button>
+      <button class="avatar" id="btnAvatar" title="Akun" type="button">?</button>
+    </header>
+    <main id="views"></main>
+    <nav class="bottomnav" id="bottomnav" hidden></nav>
+  </div>
+  <div id="toast"></div>
+  <div id="modalRoot"></div>
+  <div class="offline" id="offline" hidden>Offline — data yang tampil adalah salinan terakhir</div>
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/pages-bill.js"></script>
+  <script src="js/pages-inv.js"></script>
+  <script src="js/pages-admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

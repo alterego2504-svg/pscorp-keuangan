@@ -1,0 +1,35 @@
+/* Tambahan khusus Keuangan PSCorp (di atas gaya PSCorp). */
+.kst{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.kst-wait{background:var(--warn-bg);color:var(--warn)}.kst-ok{background:var(--ok-bg);color:var(--ok)}.kst-bad{background:var(--err-bg);color:var(--err)}
+.kst-off{background:var(--gray-bg,#eef0f3);color:var(--muted)}.kst-info{background:var(--info-bg);color:var(--navy)}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bill{display:flex;gap:12px;align-items:flex-start;padding:14px 4px;border-bottom:1px solid var(--line2);cursor:pointer}
+.bill:last-child{border-bottom:0}
+.bill .m{flex:1;min-width:0}.bill .t{font-weight:700}.bill .s{color:var(--muted);font-size:12px;margin-top:2px}
+.bill .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.side{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sumbox{border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--bg2)}
+.sumbox .row2{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px}
+.sumbox .row2.tot{border-top:1px solid var(--line2);margin-top:4px;padding-top:8px;font-weight:800}
+.sumbox .row2.sub{color:var(--muted);font-size:12px}
+.term{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.term:last-child{border-bottom:0}.term .m{flex:1}
+.term-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px 30px}
+.term-in select,.term-in input{width:auto;min-width:0}
+.term-in input{max-width:170px}
+.flag{display:flex;gap:10px;align-items:flex-start}
+.hist{font-size:12px}.hist .h{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line2)}.hist .h:last-child{border-bottom:0}
+.hist .d{color:var(--muted);min-width:96px}
+.ptbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.ptbl th{text-align:right;padding:8px;background:var(--soft);color:var(--navy);font-weight:700;white-space:nowrap}
+.ptbl th:first-child,.ptbl td:first-child{text-align:left}
+.ptbl td{text-align:right;padding:8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.prow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line2)}
+.prow:last-child{border-bottom:0}.prow .m{flex:1}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:980px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi .k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh);cursor:pointer}
+.kpi .k small{color:var(--muted);font-weight:600;display:block}.kpi .k b{font-size:20px;display:block;margin-top:4px}
+.kpi .k.hl{background:linear-gradient(150deg,var(--navy-2),var(--navy));color:#fff;border:0}.kpi .k.hl small{color:#cfe0ff}
+.logo-prev{height:56px;max-width:160px;object-fit:contain;border:1px dashed var(--line2);border-radius:10px;padding:4px;background:#fff}
+.tax-row{display:flex;gap:10px;align-items:center}.tax-row .switch-row{flex:1}.tax-rate{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
