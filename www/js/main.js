@@ -53,6 +53,7 @@ var App = {
   },
   loggedIn: function (r) {
     S.token = r.token; LS.set('token', r.token);
+    if (Native.available) Native.call('token.set', { token: r.token }).catch(function () {});
     DB = emptyDb(); DB.me = r.user; LS.set('db', DB);
     Router.reset(); $('#views').innerHTML = '';
     Bumper.start(); document.body.classList.remove('auth');
@@ -63,6 +64,7 @@ var App = {
   },
   logoutLocal: function (expired) {
     S.token = null; LS.del('token'); LS.del('db'); DB = emptyDb();
+    if (Native.available) Native.call('token.clear').catch(function () {});
     Router.reset(); $('#topbar').hidden = true; $('#bottomnav').hidden = true;
     if (expired) toast('Sesi berakhir, silakan login ulang', 'err');
     Router.go('login');
@@ -98,13 +100,27 @@ var UiUpdate = {
 (function boot() {
   $('#btnBell').onclick = function () { Router.go('notif'); };
   $('#btnAvatar').onclick = function () { Router.go('account'); };
+  // APK/EXE: ID perangkat & token FCM dari aplikasi native (dipakai push Android dan tray Windows)
+  if (Native.available) {
+    var ready = Native.call('info').then(function (i) { if (i && i.deviceId) { S.device = i.deviceId; LS.set('device', i.deviceId); } if (i && i.fcm) S.fcm = i.fcm; }).catch(function () {});
+    if (!S.token) ready = ready.then(function () { return Native.call('token.get'); }).then(function (t) { if (t && t.token) { S.token = t.token; LS.set('token', t.token); } }).catch(function () {});
+    return ready.then(start);
+  }
+  start();
+})();
+function start() {
   // bumper tampil saat aplikasi dibuka, lalu hilang begitu tampilan siap
   if (S.token && DB.me) { Router.render(); Bumper.done(); Sync.run().catch(function () {}); }
   else if (S.token) Sync.run().then(function () { Router.render(); Bumper.done(); }).catch(function () { Router.render(); Bumper.done(); });
   else { Router.render(); Bumper.done(); }
   setInterval(Sync.check, Math.max(20, Number(DB.cfg && DB.cfg.pollSeconds) || 60) * 1000);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') Sync.check(); });
-  Bus.on('native', function (m) { if (m.event === 'resume' || m.event === 'push') Sync.run().catch(function () {}); if (m.event === 'uiUpdate') UiUpdate.offer(); });
+  Bus.on('native', function (m) {
+    if (m.event === 'resume' || m.event === 'push') Sync.run().catch(function () {});
+    if (m.event === 'fcm' && m.token) { S.fcm = m.token; Sync.run().catch(function () {}); }
+    if (m.event === 'go' && m.link) Router.go(m.link);
+    if (m.event === 'uiUpdate') UiUpdate.offer();
+  });
   UiUpdate.watchWeb();
   if (!Native.available && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
-})();
+}

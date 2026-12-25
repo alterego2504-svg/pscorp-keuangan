@@ -183,9 +183,11 @@ var PageAccount = {
       '<div class="note mt">Akun ini memakai username &amp; password PSCorp. Ganti password lewat aplikasi PSCorp.</div>' +
       '<label class="switch-row mt"><span>' + ic('moon', 'sm') + ' Mode gelap</span><span><input type="checkbox" id="dk"' + (dark ? ' checked' : '') + '><span class="sw"></span></span></label>' +
       '<button class="btn block mt" id="rs" type="button">' + ic('refresh', 'sm') + ' Sinkron ulang</button>' +
+      (Native.available ? '<button class="btn block mt" id="nt" type="button">' + ic('bell', 'sm') + ' Tes notifikasi</button>' : '') +
       '<button class="btn danger block mt" id="lo" type="button">' + ic('logout', 'sm') + ' Keluar</button></div>';
     $('#dk', v).onchange = function (e) { document.documentElement.classList.toggle('dark', e.target.checked); LS.set('theme', e.target.checked ? 'dark' : 'light'); };
     $('#rs', v).onclick = function (e) { var b = e.currentTarget; busy(b, true); Sync.run().then(function () { toast('Data diperbarui'); }).catch(function (er) { toast(er.message, 'err'); }).finally(function () { busy(b, false); }); };
+    var nt = $('#nt', v); if (nt) nt.onclick = function () { busy(nt, true); API.call('notif.test').then(function (r) { toast(r.fcm || Native.kind === 'windows' ? 'Notifikasi tes dikirim' : 'Terkirim di aplikasi; push HP belum aktif (FCM_SERVICE_ACCOUNT belum diisi)'); return Sync.run(); }).catch(function (e) { toast(e.message, 'err'); }).finally(function () { busy(nt, false); }); };
     $('#lo', v).onclick = function () { confirmDlg('Keluar dari aplikasi Keuangan di perangkat ini?', 'Keluar').then(function (ok) { if (ok) App.logout(); }); };
   }
 };

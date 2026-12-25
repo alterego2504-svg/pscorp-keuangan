@@ -147,9 +147,9 @@ var Native = (function () {
 /* ================= Sesi & meta perangkat ================= */
 
 /* ================= Sesi & API ke GAS Keuangan ================= */
-var S = { token: LS.get('token', null), device: LS.get('device', null), platform: Native.kind || 'web' };
+var S = { token: LS.get('token', null), device: LS.get('device', null), platform: Native.kind || 'web', fcm: '' };
 if (!S.device) { S.device = (Native.kind || 'web') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); LS.set('device', S.device); }
-function meta() { return { device: S.device, platform: S.platform, ua: navigator.userAgent.slice(0, 180) }; }
+function meta() { return { device: S.device, platform: S.platform, fcm: S.fcm, ua: navigator.userAgent.slice(0, 180) }; }
 
 var API = {
   post: function (body) {
@@ -214,7 +214,7 @@ function act(btn, action, payload, okMsg) {
 
 /** Simpan/buka berkas base64 dari server (PDF invoice, bukti bayar, Excel). */
 function openFile(f) {
-  if (Native.available) return Native.call('saveFile', { name: f.name, mime: f.mime, data: f.data }).catch(function (e) { toast(e.message, 'err'); });
+  if (Native.available) return Native.call('saveFile', { name: f.name, mime: f.mime, parts: [f.data] }).catch(function (e) { if (!/Dibatalkan/.test(e.message)) toast(e.message, 'err'); });
   var bin = atob(f.data), arr = new Uint8Array(bin.length);
   for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
   var url = URL.createObjectURL(new Blob([arr], { type: f.mime }));

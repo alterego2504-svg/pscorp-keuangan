@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Keuangan PSCorp</string>
+    <string name="channel_name">Notifikasi Keuangan PSCorp</string>
+    <string name="offline">Tidak ada koneksi internet.\nTarik ulang dengan tombol Coba lagi.</string>
+</resources>
