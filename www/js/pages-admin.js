@@ -129,7 +129,7 @@ var PageSettings = {
           el('input', { placeholder: ps.psDbId || 'https://docs.google.com/spreadsheets/d/…', oninput: function (e) { psId.v = e.target.value; } })),
         el('div', { class: 'row', style: 'gap:10px;flex-wrap:wrap' },
           el('button', { class: 'btn', type: 'button', onclick: function (e) { if (!psId.v) return toast('Isi ID spreadsheet PSCorp', 'err'); act(e.currentTarget, 'settings.save', { psDbId: psId.v }, 'Terhubung ke PSCorp').then(function () { PageSettings.render(v); }).catch(function () {}); } }, 'Simpan koneksi'),
-          el('button', { class: 'btn primary', type: 'button', onclick: function (e) { act(e.currentTarget, 'ps.sync', {}, 'Sinkron PSCorp selesai').then(function () { PageSettings.render(v); }).catch(function () {}); } }, ic('refresh', 'sm'), ' Sinkron sekarang'))),
+          el('button', { class: 'btn primary', type: 'button', onclick: function (e) { act(e.currentTarget, 'ps.sync', {}, 'Sinkron PSCorp selesai').then(function () { PageSettings.render(v); }).catch(function () {}); } }, icEl('refresh', 'sm'), ' Sinkron sekarang'))),
       el('div', { class: 'card mt' }, el('h3', { style: 'margin:0 0 6px' }, 'Admin keuangan per unit'), adminBox.childNodes.length ? adminBox : el('p', { class: 'muted' }, 'Belum ada akun admin (tunggu sinkron PSCorp).')),
       el('div', { class: 'card mt' }, el('h3', { style: 'margin:0 0 6px' }, 'Nomor dokumen & tagihan'),
         sel('invoiceMode', 'Nomor invoice', [['auto', 'Otomatis dari pola'], ['manual', 'Diisi manual oleh admin']]),
@@ -142,7 +142,8 @@ var PageSettings = {
         el('div', { class: 'fld' }, el('label', { class: 'lbl' }, 'Logo (PNG/JPG, maks. ±30 KB)'), el('div', { class: 'row', style: 'gap:12px;align-items:center' }, logoPrev, logoIn)),
         inp('kopName', 'Nama'), inp('kopAddress', 'Alamat', null, 'textarea'), el('div', { class: 'grid2' }, inp('kopPhone', 'Telepon'), inp('kopEmail', 'Email')),
         inp('signTitle', 'Salam penutup di kolom tanda tangan'), inp('footNote', 'Catatan kaki invoice', null, 'textarea'),
-        el('button', { class: 'btn', type: 'button', onclick: function (e) { var b = e.currentTarget; busy(b, true); API.call('invoice.preview').then(openFile).catch(function (er) { toast(er.message, 'err'); }).finally(function () { busy(b, false); }); } }, ic('eye', 'sm'), ' Lihat contoh invoice (simpan dulu perubahan)')),
+        el('div', { class: 'help', style: 'margin:4px 0 8px' }, 'Simpan pengaturan dulu bila ada perubahan, lalu lihat contohnya.'),
+        el('button', { class: 'btn', type: 'button', onclick: function (e) { var b = e.currentTarget; busy(b, true); API.call('invoice.preview').then(openFile).catch(function (er) { toast(er.message, 'err'); }).finally(function () { busy(b, false); }); } }, icEl('eye', 'sm'), ' Lihat contoh invoice')),
       el('div', { class: 'card mt' }, el('h3', { style: 'margin:0 0 6px' }, 'Notifikasi'),
         el('label', { class: 'switch-row' }, el('span', null, 'Kirim email pemberitahuan'), el('span', null, el('input', { type: 'checkbox', checked: String(s.emailOn) !== 'false', onchange: function (e) { val.emailOn = e.target.checked; } }), el('span', { class: 'sw' })))),
       el('button', { class: 'btn primary block mt', type: 'button', onclick: function (e) {
