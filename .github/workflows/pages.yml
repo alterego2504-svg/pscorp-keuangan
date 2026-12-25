@@ -1,0 +1,40 @@
+name: Terbitkan Keuangan PSCorp (PWA)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['www/**', 'tools/build-www.sh', '.github/workflows/pages.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bangun UI
+        env:
+          GAS_URL: ${{ secrets.GAS_URL }}
+        run: |
+          if [ -z "$GAS_URL" ]; then echo "::error::Secret GAS_URL belum diisi"; exit 1; fi
+          bash tools/build-www.sh dist/www
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/www
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
