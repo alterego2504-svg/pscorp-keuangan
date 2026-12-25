@@ -192,7 +192,7 @@ var PageAccount = {
       API.call('notif.test').then(function (r) {
         Sync.run().catch(function () {});
         if (Native.kind === 'windows') return toast('Notifikasi tes dikirim, tunggu muncul dari tray (±1 menit)');
-        var rows = [['Service account Firebase', r.saProblem ? '✗ ' + r.saProblem : '✓ proyek ' + r.project],
+        var rows = [['Pengirim push (Firebase)', r.saProblem ? '✗ ' + r.saProblem : '✓ proyek ' + r.project + ' · ' + r.mode],
           ['Token push dari aplikasi', r.appToken ? '✓ ada' : '✗ belum ada (izinkan notifikasi, buka ulang aplikasi)'],
           ['HP terdaftar di server', r.withToken ? '✓ ' + r.withToken + ' perangkat' : '✗ belum'],
           ['Jawaban server Firebase', r.results.length ? r.results.join('; ') : '-']];
