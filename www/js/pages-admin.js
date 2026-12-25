@@ -187,7 +187,19 @@ var PageAccount = {
       '<button class="btn danger block mt" id="lo" type="button">' + ic('logout', 'sm') + ' Keluar</button></div>';
     $('#dk', v).onchange = function (e) { document.documentElement.classList.toggle('dark', e.target.checked); LS.set('theme', e.target.checked ? 'dark' : 'light'); };
     $('#rs', v).onclick = function (e) { var b = e.currentTarget; busy(b, true); Sync.run().then(function () { toast('Data diperbarui'); }).catch(function (er) { toast(er.message, 'err'); }).finally(function () { busy(b, false); }); };
-    var nt = $('#nt', v); if (nt) nt.onclick = function () { busy(nt, true); API.call('notif.test').then(function (r) { toast(r.fcm || Native.kind === 'windows' ? 'Notifikasi tes dikirim' : 'Terkirim di aplikasi; push HP belum aktif (FCM_SERVICE_ACCOUNT belum diisi)'); return Sync.run(); }).catch(function (e) { toast(e.message, 'err'); }).finally(function () { busy(nt, false); }); };
+    var nt = $('#nt', v); if (nt) nt.onclick = function () {
+      busy(nt, true);
+      API.call('notif.test').then(function (r) {
+        Sync.run().catch(function () {});
+        if (Native.kind === 'windows') return toast('Notifikasi tes dikirim, tunggu muncul dari tray (±1 menit)');
+        var rows = [['Service account Firebase', r.saProblem ? '✗ ' + r.saProblem : '✓ proyek ' + r.project],
+          ['Token push dari aplikasi', r.appToken ? '✓ ada' : '✗ belum ada (izinkan notifikasi, buka ulang aplikasi)'],
+          ['HP terdaftar di server', r.withToken ? '✓ ' + r.withToken + ' perangkat' : '✗ belum'],
+          ['Jawaban server Firebase', r.results.length ? r.results.join('; ') : '-']];
+        modal({ title: 'Hasil tes notifikasi', body: '<dl class="kv">' + rows.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
+          '<p class="xs muted" style="margin-top:12px">Kirim tangkapan layar ini bila notifikasi belum muncul.</p>', actions: [{ label: 'Tutup', cls: 'primary' }] });
+      }).catch(function (e) { toast(e.message, 'err'); }).finally(function () { busy(nt, false); });
+    };
     $('#lo', v).onclick = function () { confirmDlg('Keluar dari aplikasi Keuangan di perangkat ini?', 'Keluar').then(function (ok) { if (ok) App.logout(); }); };
   }
 };

@@ -100,6 +100,8 @@ var UiUpdate = {
 (function boot() {
   $('#btnBell').onclick = function () { Router.go('notif'); };
   $('#btnAvatar').onclick = function () { Router.go('account'); };
+  // token FCM bisa datang kapan saja (juga sebelum aplikasi siap) → dengarkan sejak awal
+  Bus.on('native', function (m) { if (m.event === 'fcm' && m.token) { S.fcm = m.token; if (S.token) Sync.run().catch(function () {}); } });
   // APK/EXE: ID perangkat & token FCM dari aplikasi native (dipakai push Android dan tray Windows)
   if (Native.available) {
     var ready = Native.call('info').then(function (i) { if (i && i.deviceId) { S.device = i.deviceId; LS.set('device', i.deviceId); } if (i && i.fcm) S.fcm = i.fcm; }).catch(function () {});
@@ -117,7 +119,6 @@ function start() {
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') Sync.check(); });
   Bus.on('native', function (m) {
     if (m.event === 'resume' || m.event === 'push') Sync.run().catch(function () {});
-    if (m.event === 'fcm' && m.token) { S.fcm = m.token; Sync.run().catch(function () {}); }
     if (m.event === 'go' && m.link) Router.go(m.link);
     if (m.event === 'uiUpdate') UiUpdate.offer();
   });
